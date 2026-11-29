@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f3f6fa;
+      color: #172b43;
+      font-family: Inter, Arial, sans-serif;
+      padding-bottom: 30px;
+    }
+
+    .header {
+      background: #142b45;
+      color: white;
+      padding: 25px 20px 30px;
+      border-radius: 0 0 24px 24px;
+    }
+
+    .brand {
+      font-size: 12px;
+      color: #a9c3d8;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 23px;
+      margin: 9px 0 5px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #c8d7e5;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 17px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 18px rgba(20,43,69,.05);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 15px 0 7px;
+      color: #33485e;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce4ec;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      color: #172b43;
+      background: white;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #168b83;
+      box-shadow: 0 0 0 3px rgba(22,139,131,.1);
+    }
+
+    .payment-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 125px;
+      align-items: center;
+      gap: 10px;
+      margin-top: 13px;
+    }
+
+    .payment-row input {
+      text-align: right;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .secondary-button {
+      width: 100%;
+      background: #e8f3f2;
+      color: #087f76;
+      border: 1px solid #c9e4e0;
+      border-radius: 10px;
+      margin-top: 13px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .remove-payment {
+      grid-column: 1 / -1;
+      justify-self: end;
+      border: 0;
+      background: transparent;
+      color: #b54747;
+      font-size: 12px;
+      padding: 3px 0;
+    }
+
+    .summary {
+      background: #edf7f5;
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 18px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 9px 0;
+      font-size: 14px;
+    }
+
+    .summary-total {
+      font-size: 21px;
+      font-weight: 800;
+      color: #087d70;
+    }
+
+    .pending {
+      color: #c26b18;
+      font-weight: 700;
+    }
+
+    .status {
+      color: #087f76;
+      font-weight: 700;
+    }
+
+    .button {
+      width: 100%;
+      background: #087f76;
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 18px;
+    }
+
+    .button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .notice {
+      text-align: center;
+      font-size: 12px;
+      color: #718096;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    /* Transaction confirmation window */
+    .confirm-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(15, 30, 45, 0.65);
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .confirm-modal {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 20px;
+      padding: 23px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.2);
+    }
+
+    .confirm-modal h2 {
+      margin: 0 0 7px;
+      font-size: 21px;
+      color: #142b45;
+    }
+
+    .confirm-subtitle {
+      color: #718096;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .preview-section {
+      background: #f3f8f7;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 13px;
+    }
+
+    .preview-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: #087f76;
+      margin-bottom: 10px;
+    }
+
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 9px 0;
+      font-size: 13px;
+    }
+
+    .preview-row span {
+      color: #718096;
+    }
+
+    .preview-row strong {
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-total {
+      font-size: 19px;
+      color: #087f76;
+      font-weight: 800;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .confirm-save-button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 11px;
+      background: #087f76;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .confirm-edit-button {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce4ec;
+      border-radius: 11px;
+      background: white;
+      color: #33485e;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .confirm-save-button:disabled {
+      opacity: .6;
+    }
+
+    /* Transaction saved success window */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 11000;
+      background: rgba(15, 30, 45, 0.68);
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+    .success-modal {
+      width: 100%;
+      max-width: 410px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 28px 23px 23px;
+      text-align: center;
+      box-shadow: 0 18px 55px rgba(0,0,0,.24);
+      animation: successPop .22s ease-out;
+    }
+    @keyframes successPop {
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .success-check {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 17px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #e7f7ef;
+      color: #15945f;
+      font-size: 39px;
+      font-weight: 800;
+      border: 5px solid #c8eed9;
+    }
+    .success-modal h2 {
+      margin: 0 0 7px;
+      color: #142b45;
+      font-size: 21px;
+    }
+    .success-message {
+      color: #718096;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .success-reference {
+      background: #f3f8f7;
+      border: 1px dashed #b9d9d2;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .success-reference-label {
+      color: #718096;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      margin-bottom: 5px;
+    }
+    .success-reference-value {
+      color: #087f76;
+      font-size: 12px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .success-details {
+      background: #fbfcfd;
+      border: 1px solid #e7edf2;
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+    .success-detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 9px 0;
+      font-size: 13px;
+    }
+    .success-detail-row span { color: #718096; }
+    .success-detail-row strong { color: #243b53; text-align: right; overflow-wrap: anywhere; }
+    .success-done-button {
+      width: 100%;
+      border: 0;
+      border-radius: 11px;
+      padding: 14px;
+      background: #087f76;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Overpayment warning */
+    .overpayment-alert {
+      display: none;
+      margin-top: 16px;
+      border: 2px solid #DC2626;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FEF2F2;
+    }
+
+    .overpayment-alert-header {
+      background: #DC2626;
+      color: white;
+      padding: 13px 15px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .overpayment-alert-body {
+      padding: 15px;
+      color: #991B1B;
+    }
+
+    .overpayment-amount {
+      font-size: 25px;
+      font-weight: 800;
+      margin: 5px 0 10px;
+    }
+
+    .overpayment-message {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media(max-width: 380px) {
+      .payment-row {
+        grid-template-columns: minmax(0, 1fr) 105px;
+      }
+
+      .payment-row select,
+      .payment-row input {
+        min-width: 0;
+        padding: 11px 8px;
+      }
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 105px;
+      gap: 10px;
+      margin-top: 13px;
+    }
+
+    .item-row input {
+      text-align: right;
+    }
+
+    .remove-item {
+      grid-column: 1 / -1;
+      justify-self: end;
+      border: 0;
+      background: transparent;
+      color: #b54747;
+      font-size: 12px;
+      padding: 3px 0;
+    }
+
+    /* Mobile-friendly application layout */
+    html, body {
+      width: 100%;
+      min-width: 320px;
+    }
+
+    .container {
+      width: 100%;
+    }
+
+    .card,
+    .item-row,
+    .payment-row {
+      min-width: 0;
+    }
+
+    .item-row select,
+    .item-row input,
+    .payment-row select,
+    .payment-row input {
+      min-width: 0;
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        padding: 22px 16px 24px;
+        border-radius: 0 0 18px 18px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+
+      .container {
+        margin: 14px auto;
+        padding: 0 10px;
+      }
+
+      .card {
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      .section-title {
+        margin-bottom: 13px;
+      }
+    }
+
+    /* Owner navigation menu */
+    .header {
+      position: relative;
+    }
+
+    .menu-toggle {
+      position: absolute;
+      top: 20px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 12px;
+      background: rgba(255,255,255,.12);
+      color: white;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    .owner-menu {
+      display: none;
+      position: absolute;
+      top: 72px;
+      right: 16px;
+      width: min(280px, calc(100vw - 32px));
+      background: white;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      z-index: 5000;
+    }
+
+    .owner-menu.open {
+      display: block;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 12px;
+      border: 0;
+      border-radius: 9px;
+      background: white;
+      color: #243b53;
+      text-align: left;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-item.active {
+      background: #e8f3f2;
+      color: #087f76;
+    }
+
+    .nav-icon {
+      width: 24px;
+      font-size: 19px;
+      text-align: center;
+    }
+
+    .nav-soon {
+      margin-left: auto;
+      color: #8a98a8;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .nav-item:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+
+    /* Worker navigation tabs */
+    .worker-navigation {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .worker-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 8px;
+      border: 1px solid #dce4ec;
+      border-radius: 11px;
+      background: white;
+      color: #33485e;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .worker-tab.active {
+      background: #087f76;
+      color: white;
+      border-color: #087f76;
+    }
+
+    .worker-tab-content {
+      display: none;
+    }
+
+    .worker-tab-content.active {
+      display: block;
+    }
+
+    .worker-balance-card {
+      background: #edf7f5;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .worker-balance-label {
+      font-size: 13px;
+      color: #526579;
+      font-weight: 600;
+    }
+
+    .worker-balance-value {
+      font-size: 23px;
+      font-weight: 800;
+      color: #087f76;
+      margin-top: 7px;
+    }
+
+    .worker-placeholder {
+      text-align: center;
+      padding: 30px 15px;
+      color: #718096;
+      line-height: 1.6;
+    }
+
+    .worker-placeholder-icon {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .owner-section {
+      display: none;
+    }
+
+    .owner-section.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="brand">SHOP MANAGEMENT SYSTEM</div>
+    <h1>Amman Dish & Xerox</h1>
+    <div class="subtitle">Sales & Service Entry</div>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      onclick="toggleOwnerMenu()">
+      ☰
+    </button>
+    
+    <div class="owner-menu" id="ownerMenu">
+
+      <button type="button" class="nav-item active"
+        onclick="showOwnerSection('newTransaction', this)">
+        <span class="nav-icon">🧾</span>
+        New Transaction
+      </button>
+
+      <button type="button" class="nav-item"
+        onclick="showOwnerSection('transactionHistory', this)">
+        <span class="nav-icon">📋</span>
+        Transaction History
+      </button>
+
+      <button type="button" class="nav-item"
+        onclick="showOwnerSection('pendingPayments', this)">
+        <span class="nav-icon">💰</span>
+        Pending Payments
+      </button>
+
+      <button type="button" class="nav-item"
+        onclick="showOwnerSection('accountsBalances', this)">
+        <span class="nav-icon">🏦</span>
+        Accounts & Balances
+      </button>
+
+      <button type="button" class="nav-item"
+        onclick="showOwnerSection('expensesPurchases', this)">
+        <span class="nav-icon">🛒</span>
+        Expenses & Purchases
+      </button>
+
+      <button type="button" class="nav-item"
+        onclick="showOwnerSection('providerSettlements', this)">
+        <span class="nav-icon">🤝</span>
+        Provider Settlements
+      </button>
+
+      <button type="button" class="nav-item"
+        onclick="showOwnerSection('dashboardReports', this)">
+        <span class="nav-icon">📊</span>
+        Dashboard & Reports
+      </button>
+
+      <button type="button" class="nav-item"
+        onclick="showOwnerSection('workerAccess', this)">
+        <span class="nav-icon">👥</span>
+        Worker Access Management
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="container">
+    
+    <!-- Worker navigation -->
+    <div class="worker-navigation" id="workerNavigation">
+
+      <button type="button"
+        class="worker-tab active"
+        id="workerNewTab"
+        onclick="showWorkerTab('transaction')">
+        🧾 New Transaction
+      </button>
+
+      <button type="button"
+        class="worker-tab"
+        id="workerPendingTab"
+        onclick="showWorkerTab('pending')">
+        💰 Pending Payments
+      </button>
+
+    </div>
+
+    <div class="card" id="transactionDetails">
+      <div class="section-title">01. Transaction Details</div>
+
+      <div id="items">
+        <div class="item-row">
+          <select class="item-category" onchange="toggleCustomServiceName(this); onItemChange()">
+            <option value="">Select category</option>
+            <option>Mobile Sales</option>
+            <option>Mobile Service</option>
+            <option>Money Transfer</option>
+            <option>Black and White Xerox</option>
+            <option>Colour Xerox</option>
+            <option>Passport Size Photo</option>
+            <option>Mobile Recharge (EC)</option>
+            <option>Spiral Binding</option>
+            <option>Ice Cream</option>
+            <option>DTH Sales</option>
+            <option>DTH Service</option>
+            <option>Aadhaar Card Service</option>
+            <option>PAN Card Service</option>
+            <option>Lamination</option>
+            <option>EB Bill Payment</option>
+            <option>CCTV Camera Installation & Service</option>
+            <option>Patta / Chitta Services</option>
+            <option value="Others">Others</option>
+          </select>
+
+          <input class="item-amount"
+            type="number" min="0.01" step="0.01"
+            placeholder="Amount (₹)"
+            oninput="onItemChange()">
+
+          <input
+            type="text"
+            class="custom-service-name"
+            placeholder="Enter service name"
+            style="display: none;"
+          />
+        </div>
+      </div>
+
+      <button type="button" class="secondary-button"
+        onclick="addCategoryRow()">
+        + Add Another Category
+      </button>
+
+      <div class="summary">
+        <div class="summary-row">
+          <span>Grand Total</span>
+          <strong id="displayTotal" class="summary-total">₹0.00</strong>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="card" id="paymentDetails">
+      <div class="section-title">02. Payment Details</div>
+
+      <p style="font-size:12px;color:#718096;line-height:1.5">
+        Select the account and enter the amount received.
+        Add another payment if the customer uses multiple accounts.
+      </p>
+
+      <div id="payments">
+        <div class="payment-row">
+          <select class="payment-method" aria-label="Payment method">
+            <option value="Cash Register">Cash Register</option>
+            <option value="Bank">Bank</option>
+            <option value="PhonePe">PhonePe</option>
+            <option value="Google Pay">Google Pay</option>
+            <option value="Paytm">Paytm</option>
+            <option value="Other UPI Account">Other UPI Account</option>
+          </select>
+
+          <input
+            class="paid"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Amount (₹)"
+            oninput="paymentWasEdited = true; calculate()"
+          >
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="secondary-button"
+        onclick="addPaymentRow()"
+      >
+        + Add Another Payment
+      </button>
+
+      <div class="summary">
+        <div class="summary-row">
+          <span>Total Amount</span>
+          <strong id="displayPaymentTotal" class="summary-total">₹0.00</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Amount Received</span>
+          <strong id="received">₹0.00</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Pending Amount</span>
+          <strong id="pending" class="pending">₹0.00</strong>
+        </div>
+
+        <hr style="border:0;border-top:1px solid #d3e8e3">
+
+        <div class="summary-row">
+          <span>Payment Status</span>
+          <strong id="summaryStatus" class="status">Unpaid</strong>
+        </div>
+      </div>
+
+      <div id="overpaymentAlert" class="overpayment-alert" role="alert" aria-live="assertive">
+
+        <div class="overpayment-alert-header">
+          ⚠️ OVERPAYMENT ALERT!
+        </div>
+
+        <div class="overpayment-alert-body">
+
+          <div class="overpayment-amount" id="overpaymentAmount">
+            ₹0.00 excess
+          </div>
+
+          <div class="overpayment-message">
+            The payment received is greater than the transaction amount.
+
+            <br><br>
+
+            Please check the payment entries and correct the excess amount
+            before saving this transaction.
+          </div>
+
+        </div>
+
+      </div>
+      
+      <label>Customer Details (Optional)</label>
+
+      <label>Customer Name</label>
+      <input
+        id="customerName"
+        type="text"
+        placeholder="Enter customer name"
+      >
+
+      <label>Mobile Number</label>
+      <input
+        id="customerMobile"
+        type="tel"
+        inputmode="tel"
+        placeholder="Enter mobile number"
+      >
+
+      <label>Description (Optional)</label>
+      <textarea
+        id="description"
+        rows="2"
+        placeholder="Additional information, if needed"
+      ></textarea>
+
+
+      <button
+        id="saveButton"
+        class="button"
+        type="button"
+        onclick="showConfirmation()"
+      >
+        Save Transaction
+      </button>
+
+      <div class="notice">
+        Payment status is calculated automatically from the amount received.
+      </div>
+    </div>
+
+
+    <!-- Worker Pending Payments screen -->
+    <div class="card worker-tab-content" id="workerPendingScreen">
+
+      <div class="section-title">Pending Payments</div>
+
+      <div class="worker-balance-card">
+        <div class="worker-balance-label">
+          Cash Register Balance
+        </div>
+        <div class="worker-balance-value">
+          Not available yet
+        </div>
+      </div>
+
+      <div class="worker-placeholder">
+        <div class="worker-placeholder-icon">💰</div>
+        <strong>Customer Pending Payments</strong>
+        <p>
+          Pending customer payment records will appear here.
+        </p>
+        <p>
+          This section will be connected to the transaction records
+          in Phase 5.
+        </p>
+      </div>
+    </div>
+
+    <!-- Owner section placeholders -->
+
+    <div class="card owner-section" id="transactionHistory">
+      <div class="section-title">Transaction History</div>
+      <p>Transaction records and search will be available here.</p>
+      <p class="notice">Coming in Phase 4</p>
+    </div>
+
+    <div class="card owner-section" id="pendingPayments">
+      <div class="section-title">Pending Payments</div>
+      <p>Customer pending payments will be displayed here.</p>
+      <p class="notice">Coming in Phase 5</p>
+    </div>
+
+    <div class="card owner-section" id="accountsBalances">
+      <div class="section-title">Accounts & Balances</div>
+      <p>Opening balances, account movements and closing balances will be available here.</p>
+      <p class="notice">Coming in Phase 6</p>
+    </div>
+
+    <div class="card owner-section" id="expensesPurchases">
+      <div class="section-title">Expenses & Purchases</div>
+      <p>Shop expenses, purchases and refunds will be managed here.</p>
+      <p class="notice">Coming in Phase 7</p>
+    </div>
+
+    <div class="card owner-section" id="providerSettlements">
+      <div class="section-title">Provider Settlements</div>
+      <p>Provider payments and outstanding settlements will be tracked here.</p>
+      <p class="notice">Coming in Phase 8</p>
+    </div>
+
+    <div class="card owner-section" id="dashboardReports">
+      <div class="section-title">Dashboard & Reports</div>
+      <p>Business performance, financial summaries and reports will appear here.</p>
+      <p class="notice">Coming in Phase 9</p>
+    </div>
+
+    <div class="card owner-section" id="workerAccess">
+      <div class="section-title">Worker Access Management</div>
+      <p>Add worker Gmail addresses, grant access and revoke access.</p>
+      <p class="notice">Coming in Phase 10</p>
+    </div>
+
+  </div>
+
+    <!-- Transaction confirmation window -->
+
+  <div id="confirmOverlay" class="confirm-overlay">
+
+    <div class="confirm-modal">
+
+      <h2>Review Transaction</h2>
+
+      <div class="confirm-subtitle">
+        Please verify the details before saving.
+      </div>
+
+      <div id="transactionPreview"></div>
+
+      <div class="confirm-actions">
+
+        <button
+          type="button"
+          id="confirmSaveButton"
+          class="confirm-save-button"
+          onclick="confirmAndSave()">
+          ✓ Confirm & Save
+        </button>
+
+        <button
+          type="button"
+          class="confirm-edit-button"
+          onclick="closeConfirmation()">
+          ← Edit Transaction
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Transaction saved successfully window -->
+  <div id="successOverlay" class="success-overlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="success-modal">
+      <div class="success-check" aria-hidden="true">✓</div>
+      <h2 id="successTitle">Transaction saved!</h2>
+      <div class="success-message">Your transaction has been recorded successfully.</div>
+      <div class="success-details">
+        <div class="success-detail-row"><span>Date &amp; time</span><strong id="successDate"></strong></div>
+        <div class="success-detail-row"><span>Categories saved</span><strong id="successCount"></strong></div>
+        <div class="success-detail-row"><span>Grand total</span><strong id="successTotal"></strong></div>
+        <div class="success-detail-row"><span>Amount received</span><strong id="successReceived"></strong></div>
+        <div class="success-detail-row"><span>Pending amount</span><strong id="successPending"></strong></div>
+        <div class="success-detail-row"><span>Payment status</span><strong id="successStatus"></strong></div>
+      </div>
+      <button type="button" class="success-done-button" onclick="closeSuccessModal()">Done</button>
+    </div>
+  </div>
+
+<script>
+
+let paymentWasEdited = false;
+
+// Interface preview only.
+// Keep "owner" until worker authentication is implemented.
+const UI_PREVIEW_ROLE = "owner";
+
+function applyInterfacePreview() {
+  const isWorkerPreview = UI_PREVIEW_ROLE === "worker";
+
+  document.getElementById("menuToggle").style.display =
+    isWorkerPreview ? "none" : "block";
+
+  document.getElementById("ownerMenu").style.display =
+  isWorkerPreview ? "none" : "";
+
+  document.getElementById("workerNavigation").style.display =
+    isWorkerPreview ? "grid" : "none";
+
+  showWorkerTab("transaction");
+}
+
+function showWorkerTab(tab) {
+  const isTransaction = tab === "transaction";
+
+  document.getElementById("transactionDetails").style.display =
+    isTransaction ? "block" : "none";
+
+  document.getElementById("paymentDetails").style.display =
+    isTransaction ? "block" : "none";
+
+  document.getElementById("workerPendingScreen").classList.toggle(
+    "active",
+    !isTransaction
+  );
+
+  document.getElementById("workerNewTab").classList.toggle(
+    "active",
+    isTransaction
+  );
+
+  document.getElementById("workerPendingTab").classList.toggle(
+    "active",
+    !isTransaction
+  );
+}
+
+
+function toggleOwnerMenu() {
+  const menu = document.getElementById("ownerMenu");
+  const button = document.getElementById("menuToggle");
+
+  menu.classList.toggle("open");
+
+  button.setAttribute(
+    "aria-expanded",
+    menu.classList.contains("open")
+  );
+}
+
+function goToNewTransaction() {
+  document.getElementById("transactionDetails")
+    .scrollIntoView({ behavior: "smooth" });
+
+  document.getElementById("ownerMenu").classList.remove("open");
+  document.getElementById("menuToggle")
+    .setAttribute("aria-expanded", "false");
+}
+
+
+function money(value) {
+  return "₹" + value.toFixed(2);
+}
+
+function paymentInputs() {
+  return [...document.querySelectorAll(".paid")];
+}
+
+function categoryRows() {
+  return [...document.querySelectorAll("#items .item-row")];
+}
+
+function getItems() {
+  return categoryRows().map(row => ({
+    serviceName: row.querySelector(".item-category").value,
+    customServiceName: row.querySelector(".custom-service-name").value.trim(),
+    amount: Number(row.querySelector(".item-amount").value)
+  }));
+}
+
+function toggleCustomServiceName(selectElement) {
+  const itemRow = selectElement.closest(".item-row");
+  const customInput = itemRow.querySelector(".custom-service-name");
+
+  if (selectElement.value === "Others") {
+    customInput.style.display = "block";
+  } else {
+    customInput.style.display = "none";
+    customInput.value = "";
+  }
+}
+
+function onItemChange() {
+  const total = getItems().reduce((sum, item) => {
+    return sum + (Number.isFinite(item.amount) ? item.amount : 0);
+  }, 0);
+
+  const inputs = paymentInputs();
+
+  if (!paymentWasEdited && inputs.length) {
+    inputs[0].value = total > 0 ? total.toFixed(2) : "";
+  }
+
+  calculate();
+}
+
+function addCategoryRow() {
+  const wrapper = document.getElementById("items");
+  const row = document.createElement("div");
+  row.className = "item-row";
+
+  const select = document.createElement("select");
+  select.className = "item-category";
+
+  const categories = [
+    "Mobile Sales",
+    "Mobile Service",
+    "Money Transfer",
+    "Black and White Xerox",
+    "Colour Xerox",
+    "Passport Size Photo",
+    "Mobile Recharge (EC)",
+    "Spiral Binding",
+    "Ice Cream",
+    "DTH Sales",
+    "DTH Service",
+    "Aadhaar Card Service",
+    "PAN Card Service",
+    "Lamination",
+    "EB Bill Payment",
+    "CCTV Camera Installation & Service",
+    "Patta / Chitta Services",
+    "Others"
+  ];
+
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = "Select category";
+  select.appendChild(first);
+
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    select.appendChild(option);
+  });
+
+  const amount = document.createElement("input");
+  amount.className = "item-amount";
+  amount.type = "number";
+  amount.min = "0.01";
+  amount.step = "0.01";
+  amount.placeholder = "Amount (₹)";
+  amount.addEventListener("input", onItemChange);
+
+  const customInput = document.createElement("input");
+  customInput.type = "text";
+  customInput.className = "custom-service-name";
+  customInput.placeholder = "Enter service name";
+  customInput.style.display = "none";
+
+  select.addEventListener("change", function () {
+    toggleCustomServiceName(this);
+    onItemChange();
+  });
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "remove-item";
+  remove.textContent = "Remove this category";
+
+  remove.addEventListener("click", () => {
+    row.remove();
+    onItemChange();
+  });
+
+  row.appendChild(select);
+  row.appendChild(amount);
+  row.appendChild(customInput);
+  row.appendChild(remove);
+  wrapper.appendChild(row);
+
+  calculate();
+}
+
+function addPaymentRow() {
+  const wrapper = document.getElementById("payments");
+  const row = document.createElement("div");
+  row.className = "payment-row";
+
+  const select = document.createElement("select");
+  select.className = "payment-method";
+
+  const methods = [
+    "Cash Register",
+    "Bank",
+    "PhonePe",
+    "Google Pay",
+    "Paytm",
+    "Other UPI Account"
+  ];
+
+  methods.forEach(method => {
+    const option = document.createElement("option");
+    option.value = method;
+    option.textContent = method;
+    select.appendChild(option);
+  });
+
+  const input = document.createElement("input");
+  input.className = "paid";
+  input.type = "number";
+  input.min = "0";
+  input.step = "0.01";
+  input.placeholder = "Amount (₹)";
+
+  input.addEventListener("input", () => {
+    paymentWasEdited = true;
+    calculate();
+  });
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "remove-payment";
+  remove.textContent = "Remove this payment";
+
+  remove.addEventListener("click", () => {
+    row.remove();
+    calculate();
+  });
+
+  row.appendChild(select);
+  row.appendChild(input);
+  row.appendChild(remove);
+  wrapper.appendChild(row);
+
+  calculate();
+}
+
+function calculate() {
+  const items = getItems();
+
+  const total = items.reduce((sum, item) => {
+    return sum + (
+      Number.isFinite(item.amount) && item.amount > 0
+        ? item.amount
+        : 0
+    );
+  }, 0);
+
+  const received = paymentInputs().reduce((sum, input) => {
+    return sum + Math.max(0, Number(input.value) || 0);
+  }, 0);
+
+  const pending = Math.max(0, total - received);
+
+  // Check for overpayment
+const isOverpayment = received > total + 0.009;
+const excessAmount = Math.max(0, received - total);
+
+// Show or hide the red warning
+const warning = document.getElementById("overpaymentAlert");
+const warningAmount = document.getElementById("overpaymentAmount");
+
+warning.style.display = isOverpayment ? "block" : "none";
+
+warningAmount.textContent = money(excessAmount) + " excess";
+
+// Prevent saving while overpayment exists
+document.getElementById("saveButton").disabled = isOverpayment;
+
+  document.getElementById("displayTotal").textContent = money(total);
+  document.getElementById("displayPaymentTotal").textContent = money(total);
+  document.getElementById("received").textContent = money(received);
+  document.getElementById("pending").textContent = money(pending);
+
+  let status = "Unpaid";
+
+  if (total > 0 && Math.abs(received - total) < 0.009) {
+    status = "Fully Paid";
+  } else if (received > 0 && received < total) {
+    status = "Partially Paid";
+  } else if (received > total + 0.009) {
+    status = "Overpayment - Check";
+  }
+
+  document.getElementById("summaryStatus").textContent = status;
+
+  return { total, received, pending, status };
+}
+
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function closeConfirmation() {
+  document.getElementById("confirmOverlay").style.display = "none";
+}
+
+function confirmAndSave() {
+  closeConfirmation();
+  saveTransaction();
+}
+
+function showConfirmation() {
+  const items = getItems();
+
+  if (items.length === 0) {
+    alert("Please add at least one category.");
+    return;
+  }
+
+  for (const item of items) {
+    if (!item.serviceName || !Number.isFinite(item.amount) || item.amount <= 0) {
+      alert("Please select a category and enter its amount for every row.");
+      return;
+    }
+
+    if (item.serviceName === "Others" && !item.customServiceName) {
+      alert("Please enter the custom service name for Others.");
+      return;
+    }
+  }
+
+  const summary = calculate();
+
+  if (summary.total <= 0) {
+    alert("Please enter a valid total amount.");
+    return;
+  }
+
+  if (summary.received > summary.total + 0.009) {
+    alert("Received amount cannot exceed the grand total.");
+    return;
+  }
+
+  const payments = [];
+
+  document.querySelectorAll("#payments .payment-row").forEach(row => {
+    const amount = Number(row.querySelector(".paid").value);
+
+    if (Number.isFinite(amount) && amount > 0) {
+      payments.push({
+        method: row.querySelector(".payment-method").value,
+        amount: amount
+      });
+    }
+  });
+
+  const customerName = document.getElementById("customerName").value.trim();
+  const customerMobile = document.getElementById("customerMobile").value.trim();
+  const description = document.getElementById("description").value.trim();
+
+  let previewHTML = `
+    <div class="preview-section">
+      <div class="preview-heading">TRANSACTION DETAILS</div>
+  `;
+
+  items.forEach(item => {
+    previewHTML += `
+      <div class="preview-row">
+        <span>${escapeHTML(item.serviceName === "Others" ? item.customServiceName : item.serviceName)}</span>
+        <strong>${money(item.amount)}</strong>
+      </div>
+    `;
+  });
+
+  previewHTML += `</div>
+    <div class="preview-section">
+      <div class="preview-heading">PAYMENT DETAILS</div>
+  `;
+
+  if (payments.length === 0) {
+    previewHTML += `<div class="preview-row"><span>No payment received</span><strong>₹0.00</strong></div>`;
+  }
+
+  payments.forEach(payment => {
+    previewHTML += `
+      <div class="preview-row">
+        <span>${escapeHTML(payment.method)}</span>
+        <strong>${money(payment.amount)}</strong>
+      </div>
+    `;
+  });
+
+  previewHTML += `
+      <hr>
+      <div class="preview-row">
+        <span>Total received</span>
+        <strong>${money(summary.received)}</strong>
+      </div>
+      <div class="preview-row">
+        <span>Pending amount</span>
+        <strong>${money(summary.pending)}</strong>
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <div class="preview-heading">CUSTOMER DETAILS</div>
+      <div class="preview-row">
+        <span>Name</span>
+        <strong>${escapeHTML(customerName || "Not provided")}</strong>
+      </div>
+      <div class="preview-row">
+        <span>Mobile</span>
+        <strong>${escapeHTML(customerMobile || "Not provided")}</strong>
+      </div>
+      <div class="preview-row">
+        <span>Description</span>
+        <strong>${escapeHTML(description || "Not provided")}</strong>
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <div class="preview-row">
+        <span>GRAND TOTAL</span>
+        <strong class="preview-total">${money(summary.total)}</strong>
+      </div>
+      <div class="preview-row">
+        <span>Payment status</span>
+        <strong>${escapeHTML(summary.status)}</strong>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("transactionPreview").innerHTML = previewHTML;
+  document.getElementById("confirmOverlay").style.display = "flex";
+}
+
+function saveTransaction() {
+  const button = document.getElementById("saveButton");
+  const items = getItems();
+
+  if (items.length === 0) {
+    alert("Please add at least one category.");
+    return;
+  }
+
+  for (const item of items) {
+    if (!item.serviceName || !Number.isFinite(item.amount) || item.amount <= 0) {
+      alert("Please select a category and enter its amount for every row.");
+      return;
+    }
+    if (item.serviceName === "Others" && !item.customServiceName) {
+      alert("Please enter the custom service name for Others.");
+      return;
+    }
+  }
+
+  const summary = calculate();
+
+  if (summary.total <= 0) {
+    alert("Please enter a valid total amount.");
+    return;
+  }
+
+  if (summary.received > summary.total + 0.009) {
+    alert("Received amount cannot exceed the grand total.");
+    return;
+  }
+
+  const payments = [];
+
+  document.querySelectorAll("#payments .payment-row").forEach(row => {
+    const amountText = row.querySelector(".paid").value.trim();
+
+    if (amountText === "") return;
+
+    const amount = Number(amountText);
+
+    if (!Number.isFinite(amount) || amount <= 0) return;
+
+    payments.push({
+      method: row.querySelector(".payment-method").value,
+      amount: amount
+    });
+  });
+
+  
+const payload = {
+  items: items,
+  payments: payments,
+  customerName: document.getElementById("customerName").value.trim(),
+  customerMobile: document.getElementById("customerMobile").value.trim(),
+  description: document.getElementById("description").value.trim()
+};
+
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  google.script.run
+    .withSuccessHandler(function(result) {
+      resetForm();
+      button.disabled = false;
+      button.textContent = "Save Transaction";
+
+      document.getElementById("successDate").textContent = new Date().toLocaleString("en-IN");
+      document.getElementById("successCount").textContent = result.itemCount;
+      document.getElementById("successTotal").textContent = money(Number(result.total || 0));
+      document.getElementById("successReceived").textContent = money(Number(result.received || 0));
+      document.getElementById("successPending").textContent = money(Number(result.pending || 0));
+      document.getElementById("successStatus").textContent = String(result.paymentStatus || "").replace(/_/g, " ");
+      document.getElementById("successOverlay").style.display = "flex";
+    })
+    .withFailureHandler(function(error) {
+      alert("Unable to save transaction:\n" + error.message);
+
+      button.disabled = false;
+      button.textContent = "Save Transaction";
+    })
+    .saveTransaction(payload);
+}
+
+function closeSuccessModal() {
+  document.getElementById("successOverlay").style.display = "none";
+}
+
+function resetForm() {
+  const items = document.getElementById("items");
+  const payments = document.getElementById("payments");
+
+  items.innerHTML = `
+    <div class="item-row">
+      <select class="item-category" onchange="toggleCustomServiceName(this); onItemChange()">
+        <option value="">Select category</option>
+        <option>Mobile Sales</option>
+        <option>Mobile Service</option>
+        <option>Money Transfer</option>
+        <option>Black and White Xerox</option>
+        <option>Colour Xerox</option>
+        <option>Passport Size Photo</option>
+        <option>Mobile Recharge (EC)</option>
+        <option>Spiral Binding</option>
+        <option>Ice Cream</option>
+        <option>DTH Sales</option>
+        <option>DTH Service</option>
+        <option>Aadhaar Card Service</option>
+        <option>PAN Card Service</option>
+        <option>Lamination</option>
+        <option>EB Bill Payment</option>
+        <option>CCTV Camera Installation & Service</option>
+        <option>Patta / Chitta Services</option>
+        <option value="Others">Others</option>
+      </select>
+      <input class="item-amount" type="number"
+        min="0.01" step="0.01" placeholder="Amount (₹)"
+        oninput="onItemChange()">
+      <input
+        type="text"
+        class="custom-service-name"
+        placeholder="Enter service name"
+        style="display: none;"
+      />
+    </div>
+  `;
+
+  payments.innerHTML = `
+    <div class="payment-row">
+      <select class="payment-method">
+        <option value="Cash Register">Cash Register</option>
+        <option value="Bank">Bank</option>
+        <option value="PhonePe">PhonePe</option>
+        <option value="Google Pay">Google Pay</option>
+        <option value="Paytm">Paytm</option>
+        <option value="Other UPI Account">Other UPI Account</option>
+      </select>
+      <input class="paid" type="number" min="0"
+        step="0.01" placeholder="Amount (₹)"
+        oninput="paymentWasEdited = true; calculate()">
+    </div>
+  `;
+
+  document.getElementById("customerName").value = "";
+  document.getElementById("customerMobile").value = "";
+  document.getElementById("description").value = "";
+  paymentWasEdited = false;
+  calculate();
+}
+
+
+function showOwnerSection(sectionId, clickedButton) {
+
+  // Hide the existing transaction form and all owner placeholders
+  document.getElementById("transactionDetails").style.display = "none";
+  document.getElementById("paymentDetails").style.display = "none";
+
+  document.querySelectorAll(".owner-section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  // Show the selected section
+  if (sectionId === "newTransaction") {
+    document.getElementById("transactionDetails").style.display = "block";
+    document.getElementById("paymentDetails").style.display = "block";
+  } else {
+    document.getElementById(sectionId).classList.add("active");
+  }
+
+  // Update active menu item
+  document.querySelectorAll("#ownerMenu .nav-item").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  clickedButton.classList.add("active");
+
+  // Close navigation menu
+  document.getElementById("ownerMenu").classList.remove("open");
+  document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+calculate();
+applyInterfacePreview();
+
+</script>
+
+</body>
+</html>
